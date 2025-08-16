@@ -1,9 +1,11 @@
 #![allow(unused_imports)]
+#![allow(dead_code)]
 use std::{io::Error, net::{TcpListener, TcpStream}};
 
-use crate::response::Response;
+use crate::{request::Request, response::Response};
 
 mod response;
+mod request;
 
 fn main() {
     // You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -25,6 +27,7 @@ fn main() {
 }
 
 fn process_stream(mut stream: TcpStream) -> Result<(), Error> {
-    let response = Response::new(7);
+    let request = Request::read(&mut stream)?;
+    let response = Response::new(request.header.correlation_id);
     response.write(&mut stream)
 }
