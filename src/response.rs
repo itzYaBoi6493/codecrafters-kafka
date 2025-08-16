@@ -2,6 +2,7 @@ use std::io::Error;
 
 use byteorder::{BigEndian, WriteBytesExt};
 
+#[derive(Debug)]
 pub struct Response {
     message_size: i32,
     correlation_id: i32,

@@ -29,5 +29,6 @@ fn main() {
 fn process_stream(mut stream: TcpStream) -> Result<(), Error> {
     let request = Request::read(&mut stream)?;
     let response = Response::new(request.header.correlation_id);
+    println!("{:?}", response);
     response.write(&mut stream)
 }
